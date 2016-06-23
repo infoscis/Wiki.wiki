@@ -71,6 +71,7 @@ public class DaemonListener implements ServletContextListener, Runnable
 {
     /** 작업을 수행할 thread */
     private Thread thread;
+    private boolean isShutdown = false;
 
     /** context */
     private ServletContext sc;
@@ -79,7 +80,7 @@ public class DaemonListener implements ServletContextListener, Runnable
     public void startDaemon() {
         if (thread == null) {
             thread = new Thread(this, "Daemon thread for background task");
-            thread.setDaemon(true);
+//            thread.setDaemon(true);
         }
 
         if (!thread.isAlive()) {
@@ -91,7 +92,7 @@ public class DaemonListener implements ServletContextListener, Runnable
     public void run() {
         Thread currentThread = Thread.currentThread();
 
-        while (currentThread == thread) {
+        while (currentThread == thread && !this.isShutdown) {
             try {
                 System.out.println ("===================DaemonListener is running.===================");
                 Thread.sleep(1000);
@@ -99,7 +100,9 @@ public class DaemonListener implements ServletContextListener, Runnable
                 e.printStackTrace();
             }
         }
+        System.out.println ("===================DaemonListener end.===================");
     }
+
 
     /** 컨텍스트 초기화 시 데몬 스레드를 작동한다 */
     public void contextInitialized (ServletContextEvent event) {
@@ -111,7 +114,16 @@ public class DaemonListener implements ServletContextListener, Runnable
     /** 컨텍스트 종료 시 thread를 종료시킨다 */
     public void contextDestroyed (ServletContextEvent event) {
         System.out.println ("===================DaemonListener.contextDestroyed has been called.===================");
-        thread = null;
+        this.isShutdown = true;
+        try
+        {
+            thread.join();
+            thread = null;
+        }
+        catch (InterruptedException ie)
+        {
+            ie.printStackTrace();
+        }
     }
 }
 ```
