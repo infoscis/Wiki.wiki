@@ -59,22 +59,29 @@
 
 ## 2. Background Thread Listener
 
+### Listener Thead
 ```java
+import javax.servlet.ServletContext;
+import javax.servlet.ServletContextEvent;
+import javax.servlet.ServletContextListener;
+import javax.servlet.annotation.WebListener;
+
 @WebListener
-public class SampleDaemon implements ServletContextListener, Runnable {
+public class DaemonListener implements ServletContextListener, Runnable
+{
     /** 작업을 수행할 thread */
     private Thread thread;
-    
+
     /** context */
     private ServletContext sc;
-    
+
     /** 작업을 수행한다 */
     public void startDaemon() {
         if (thread == null) {
             thread = new Thread(this, "Daemon thread for background task");
             thread.setDaemon(true);
         }
-        
+
         if (!thread.isAlive()) {
             thread.start();
         }
@@ -83,33 +90,52 @@ public class SampleDaemon implements ServletContextListener, Runnable {
     /** 스레드가 실제로 작업하는 부분 */
     public void run() {
         Thread currentThread = Thread.currentThread();
-        
+
         while (currentThread == thread) {
             try {
-                Thread.sleep(1000 * 60);
+                System.out.println ("===================DaemonListener is running.===================");
+                Thread.sleep(1000);
             } catch (InterruptedException e) {
                 e.printStackTrace();
-            }
-
-            // 실제 작업이 여기에 들어간다.
-            if (currentThread == thread) {
-              doSomething();
             }
         }
     }
 
     /** 컨텍스트 초기화 시 데몬 스레드를 작동한다 */
-    public void contextInitialized(ServletContextEvent event) {
+    public void contextInitialized (ServletContextEvent event) {
+        System.out.println ("===================DaemonListener.contextInitialized has been called.===================");
         sc = event.getServletContext();
         startDaemon();
     }
-  
+
     /** 컨텍스트 종료 시 thread를 종료시킨다 */
-    public void contextDestroyed(ServletContextEvent event) {
+    public void contextDestroyed (ServletContextEvent event) {
+        System.out.println ("===================DaemonListener.contextDestroyed has been called.===================");
         thread = null;
     }
 }
 ```
+
+### Spring Boot Application
+```java
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.actuate.system.ApplicationPidFileWriter;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.web.servlet.ServletComponentScan;
+
+@SpringBootApplication
+@ServletComponentScan
+public class SampleSpringBootApplication {
+
+    public static void main(String[] args) {
+        SpringApplication application = new SpringApplication(SampleSpringBootApplication.class);
+        application.addListeners(new ApplicationPidFileWriter());
+        application.run(args);
+    }
+}
+
+```
+
 
 * 참고 Page
   * [Event Listener](http://wiki.gurubee.net/pages/viewpage.action?pageId=26740229)
