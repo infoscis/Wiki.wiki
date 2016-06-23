@@ -60,6 +60,7 @@
 ## 2. Background Thread Listener
 
 ```java
+@WebListener
 public class SampleDaemon implements ServletContextListener, Runnable {
     /** 작업을 수행할 thread */
     private Thread thread;
