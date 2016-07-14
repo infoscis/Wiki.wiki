@@ -1,3 +1,20 @@
+## Pull
+
+#### Remote Repository에서 가져오기
+``` shell
+git pull
+```
+#### 특정 Remote에서 가져오기
+```shell
+git pull origin
+```
+
+#### 특정 Remote의 특정 Branch에서 가져오기
+```shell
+git pull origin develop
+```
+
+
 ## Remote
 
 #### Remote Repository 추가 하기
