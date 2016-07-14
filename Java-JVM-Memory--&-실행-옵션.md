@@ -49,7 +49,8 @@ Young Generation | Virtual Space
 
 
 # 참고 자료
-https://docs.oracle.com/javase/8/docs/technotes/guides/vm/gctuning/sizing.html
-http://egloos.zum.com/dryang/v/1819055
-http://lyb1495.tistory.com/3
-http://blog.niceilm.net/150138334733
+* https://docs.oracle.com/javase/8/docs/technotes/guides/vm/gctuning/sizing.html
+* http://egloos.zum.com/dryang/v/1819055
+* http://lyb1495.tistory.com/3
+* http://blog.niceilm.net/150138334733
+* http://d2.naver.com/helloworld/1329
