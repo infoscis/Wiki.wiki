@@ -17,6 +17,10 @@ git checkout -b develop
 git checkout -b feature/work upstream/feature/work
 ```
 
+#### Local Branch를 원격 Repository에 올리기
+```shell
+git push upstream feature/work
+```
 
 ## Pull
 
