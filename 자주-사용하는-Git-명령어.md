@@ -1,3 +1,23 @@
+## Branch
+
+#### Local Branch 삭제
+```shell
+git -D develop
+```
+
+#### 원격 Repository에서 특정 Branch를 Local로 checkout 하기
+
+``` shell
+git checkout -b develop 
+```
+
+#### 특정 원격 Repository에서 특정 Branch를 Local로 checkout하기
+
+```shell
+git checkout -b feature/work upstream/feature/work
+```
+
+
 ## Pull
 
 #### Remote Repository에서 가져오기
