@@ -41,6 +41,10 @@ git pull origin develop
 
 ## Remote
 
+#### Remote Repository
+* origin : fork한 내 계정 Remote
+* upstream : 원래 Remote
+
 #### Remote Repository 추가 하기
 ```shell
 git remote add [Remote Repository Alias] [URL]
