@@ -1,16 +1,14 @@
 ## Branch
 
 #### Local Branch를 다른 Remote Branch로 tracking 할때
-1. local branch를 원하는 branch로 checkout
 ```shell
+# local branch를 원하는 branch로 checkout
 git checkout develop
-```
-2. Remote Branch를 Tracking
-```shell
-git branch [-u or --set-upstream-to] [remote repository alias]/[branch name]
-```
 
-```shell
+# Remote Branch를 Tracking 하도록 설정
+git branch [-u or --set-upstream-to] [remote repository alias]/[branch name]
+
+# ex)
 git branch -u orgin/develop
 or
 git branch --set-upstream-to origin/develop
