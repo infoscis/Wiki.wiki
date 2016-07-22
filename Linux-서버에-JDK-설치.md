@@ -39,3 +39,6 @@
   ```
 
 11. JAVA_HOME 환경 변수를 추가 한다.
+  ```shell
+    echo 'export JAVA_HOME="/usr/local/jdk[JDK_VERSION]"' | tee -a ~/.bashrc
+  ```
