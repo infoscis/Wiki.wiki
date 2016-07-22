@@ -7,14 +7,19 @@
 6. Linux console에서 방금 복사한 내용을 붙여 넣는다.
 7. curl 명령어 다음에 "-o jdk-8u[JDK Version]-linux-x64.tar.gz"를 추가하고 Enter를 누른다.
 8. 다운받은 JDK 파일을 압축 해제한다.
+
   ```shell
     tar -xvf "jdk-8u[JDK_VERSION]-linux-x64.tar.gz"
   ```
+
 9. 압축이 해제된 파일을 "/usr/local"폴더로 이동한다. (root 권한)
+
   ```shell
     sudo mv "jdk[JDK_VERSION]" /usr/local
   ```
+
 10. 다음 스크립트를 실행한다.
+
   ```shell
     cd /usr/local
     sudo ln -s "jdk[JDK_VERSION]/bin" java
