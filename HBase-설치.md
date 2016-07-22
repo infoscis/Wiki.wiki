@@ -1,6 +1,5 @@
-# 작성중임
+작성중임
 ----
-
 
 # Standalone HBase instance (using a local filesystem)
 
