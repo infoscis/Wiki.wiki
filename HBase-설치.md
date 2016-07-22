@@ -36,8 +36,14 @@
     bin/start-habse.sh
   ```
 
+## 3. HBase Test
 * HBase 접속
   ```shell
     ./bin/hbase shell
+  ```
+* Table 생성
+  ```shell
+    hbase(main):001:0> create 'test', 'cf'
+    0 row(s) in 0.4170 seconds
   ```
 
