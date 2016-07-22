@@ -37,3 +37,5 @@
     sudo ln -s /usr/local/java/javah javah
     sudo ln -s /usr/local/java/javap javap
   ```
+
+11. JAVA_HOME 환경 변수를 추가 한다.
