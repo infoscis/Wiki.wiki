@@ -1,6 +1,3 @@
-작성중임
-----
-
 # Standalone HBase instance (using a local filesystem)
 
 ## 1. JDK Install
