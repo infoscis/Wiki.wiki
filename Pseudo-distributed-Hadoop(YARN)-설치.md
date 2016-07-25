@@ -6,7 +6,7 @@
 * Linux 서버에 JDK 설치는 [Linux서버에 JDK 설치](https://github.com/infoscis/Wiki/wiki/Linux-%EC%84%9C%EB%B2%84%EC%97%90-JDK-%EC%84%A4%EC%B9%98)를 참고 한다.
 
 ## 2. Hadoop Install
-* Apache [다운로드](http://apache.tt.co.kr/hadoop/common/)사이트에서 원하는 버전의 Hadoop 파일을 다운 받는다.
+* Apache [다운로드 사이트](http://apache.tt.co.kr/hadoop/common/)에서 원하는 버전의 Hadoop 파일을 다운 받는다.
 * 압축을 해제한다.
 
   ```shell
