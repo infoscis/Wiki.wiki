@@ -19,4 +19,11 @@
     sudo tar zxvf /home1/testuser/hadoop-2.7.2.tar.gz 
   ```
 
+* 실행 계정 생성
 
+  ```shell
+    sudo groupadd hadoop
+    sudo useradd -g hadoop yarn
+    sudo useradd -g hadoop hdfs
+    sudo useradd -g hadoop mapred
+  ```
