@@ -16,5 +16,5 @@
 * /usr/local/yarn 폴더를 생성한다. (root 권한)
 
   ```shell
-    mkdir -p /usr/local/yarn
+    sudo mkdir -p /usr/local/yarn
   ```
