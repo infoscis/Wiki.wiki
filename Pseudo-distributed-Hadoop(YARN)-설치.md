@@ -7,14 +7,16 @@
 
 ## 2. Hadoop Install
 * Apache [다운로드 사이트](http://apache.tt.co.kr/hadoop/common/)에서 원하는 버전의 Hadoop 파일을 다운 받는다.
-* 압축을 해제한다.
-
-  ```shell
-    tar zxvf hadoop-2.7.2.tar.gz
-  ```
-
 * /usr/local/yarn 폴더를 생성한다. (root 권한)
 
   ```shell
     sudo mkdir -p /usr/local/yarn
   ```
+* 압축을 해제한다.
+
+  ```shell
+    cd /usr/local/yarn
+    sudo tar zxvf /home1/testuser/hadoop-2.7.2.tar.gz 
+  ```
+
+
