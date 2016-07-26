@@ -12,15 +12,6 @@
   ```shell
     sudo mkdir -p /usr/local/yarn
   ```
-* 압축을 해제하고 소유자를 변경 한다.
-
-  ```shell
-    cd /usr/local/yarn
-    sudo tar zxvf /home1/testuser/hadoop-2.7.2.tar.gz 
-    sudo chown yarn:hadoop hadoop-2.7.2 -R
-    sudo -u yarn mkdir -p hadoop-2.7.2/log
-    sudo chmod g+w hadoop-2.7.2/log
-  ```
 
 * 실행 계정 생성
 
@@ -29,6 +20,16 @@
     sudo useradd -g hadoop yarn
     sudo useradd -g hadoop hdfs
     sudo useradd -g hadoop mapred
+  ```
+
+* 압축을 해제하고 소유자를 변경 한다.
+
+  ```shell
+    cd /usr/local/yarn
+    sudo tar zxvf /home1/testuser/hadoop-2.7.2.tar.gz 
+    sudo chown yarn:hadoop hadoop-2.7.2 -R
+    sudo -u yarn mkdir -p hadoop-2.7.2/log
+    sudo chmod g+w hadoop-2.7.2/log
   ```
 
 * 데이터와 로그 디렉터리 생성 (root 권한 필요)
