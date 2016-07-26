@@ -12,11 +12,13 @@
   ```shell
     sudo mkdir -p /usr/local/yarn
   ```
-* 압축을 해제한다.
+* 압축을 해제하고 소유자를 변경 한다.
 
   ```shell
     cd /usr/local/yarn
     sudo tar zxvf /home1/testuser/hadoop-2.7.2.tar.gz 
+    sudo chown yarn:hadoop hadoop-2.7.2 -R
+    sudo -u yarn mkdir -p hadoop-2.7.2/log
   ```
 
 * 실행 계정 생성
