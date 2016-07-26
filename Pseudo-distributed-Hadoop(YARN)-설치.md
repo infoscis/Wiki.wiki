@@ -27,3 +27,9 @@
     sudo useradd -g hadoop hdfs
     sudo useradd -g hadoop mapred
   ```
+
+* 데이터와 로그 디렉터리 생성
+  ```shell
+    sudo mkdir -p /data/hadoop/hdfs/nn
+    sudo mkdir -p /data/hadoop/hdfs/snn
+  ```
