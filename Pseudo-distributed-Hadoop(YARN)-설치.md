@@ -41,3 +41,19 @@
     sudo chown hdfs:hadoop /data/hadoop -R
     sudo chown yarn:hadoop /log/hadoop -R
   ```
+
+* core-site.xml 수정
+  - 하둡 설치경로 (/usr/local/yarn/hadoop-2.7.2)의 etc/hadoop/core-site.xml 파일을 아래와 같이 수정한다.
+  - 전체 경로 `/usr/local/yarn/hadoop-2.7.2/etc/hadoop/core-site.xml`
+  ```xml
+    <configuration>
+      <property>
+        <name>fs.default.name</name>
+        <value>hdfs://localhost:9000</value>
+      </property>
+      <property>
+        <name>hadoop.http.staticuser.user</name>
+        <value>hdfs</value>
+      </property>
+    </configuration>
+  ```
