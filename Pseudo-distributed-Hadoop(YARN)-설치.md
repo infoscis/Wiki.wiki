@@ -8,6 +8,7 @@
 ## 2. Hadoop Install
 * Apache [다운로드 사이트](http://apache.tt.co.kr/hadoop/common/)에서 원하는 버전의 Hadoop 파일을 다운 받는다.
 * /usr/local/yarn 폴더를 생성한다. (root 권한)
+  - 설치 폴더는 원하는 곳에 따로 만들어도 된다.
 
   ```shell
     sudo mkdir -p /usr/local/yarn
@@ -23,6 +24,7 @@
   ```
 
 * 압축을 해제하고 소유자를 변경 한다.
+  - 아래 내용은 예시임.
 
   ```shell
     cd /usr/local/yarn
@@ -33,6 +35,9 @@
   ```
 
 * 데이터와 로그 디렉터리 생성 (root 권한 필요)
+  - 경로는 원하는곳을 따로 지정해도 된단.
+  - 아래 내용은 예시임.
+
   ```shell
     sudo mkdir -p /data/hadoop/hdfs/nn
     sudo mkdir -p /data/hadoop/hdfs/snn
