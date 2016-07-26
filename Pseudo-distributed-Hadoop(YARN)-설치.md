@@ -13,7 +13,7 @@
     sudo mkdir -p /usr/local/yarn
   ```
 
-* 실행 계정 생성
+* 실행 계정 생성 (root 권한)
 
   ```shell
     sudo groupadd hadoop
