@@ -19,6 +19,7 @@
     sudo tar zxvf /home1/testuser/hadoop-2.7.2.tar.gz 
     sudo chown yarn:hadoop hadoop-2.7.2 -R
     sudo -u yarn mkdir -p hadoop-2.7.2/log
+    sudo chmod g+w hadoop-2.7.2/log
   ```
 
 * 실행 계정 생성
