@@ -28,8 +28,12 @@
     sudo useradd -g hadoop mapred
   ```
 
-* 데이터와 로그 디렉터리 생성
+* 데이터와 로그 디렉터리 생성 (root 권한 필요)
   ```shell
     sudo mkdir -p /data/hadoop/hdfs/nn
     sudo mkdir -p /data/hadoop/hdfs/snn
+    sudo mkdir -p /data/hadoop/hdfs/dn
+    sudo mkdir -p /log/hadoop/yarn
+    sudo chown hdfs:hadoop /data/hadoop -R
+    sudo chown yarn:hadoop /log/hadoop -R
   ```
