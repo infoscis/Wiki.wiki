@@ -46,6 +46,8 @@
   ```
 
 * core-site.xml 수정
+  - `fs.default.name' 속성은 HDFS의 메타데이터 서버인 네임노드(NameNode)의 호스트 이름과 포트를 나타냄
+  - `hadoop.http.staticuser.user` 속성은 hdfs를 사용할 기본 사용자 이름을 나타냄
   - 하둡 설치경로 (/usr/local/yarn/hadoop-2.7.2)의 etc/hadoop/core-site.xml 파일을 아래와 같이 수정한다.
   - 전체 경로 `/usr/local/yarn/hadoop-2.7.2/etc/hadoop/core-site.xml`
   ```xml
@@ -79,6 +81,8 @@
   ```
 
 * hdfs-site.xml 수정
+  - HDFS는 파일 시스템상의 각 파일에 대해 3개의 소본을 중복으로 갖고 있음.
+  - 단일 머신에는 중복으로 가지고 있을 이유가 없기 때문에 값을 1로 설정함.
   - 하둡 설치경로 (/usr/local/yarn/hadoop-2.7.2)의 etc/hadoop/hdfs-site.xml 파일을 아래와 같이 수정한다.
   - 전체 경로 `/usr/local/yarn/hadoop-2.7.2/etc/hadoop/hdfs-site.xml`
   ```xml
