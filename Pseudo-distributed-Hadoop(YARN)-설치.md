@@ -208,8 +208,21 @@
     JAVA_HEAP_MAX=-Xmx500m
   ```
 
+* hdfs 포맷 (hdfs 계정)
+  ```shell
+    su - hdfs
+    cd /usr/local/yarn/hadoop-2.7.2/bin
+    ./hdfs namenode -format
+  ```
 
-
+* NameNode, SecondaryNameNode, DataNode 시작 (hdfs 계정)
+  ```shell
+  su - hdfs
+  cd /usr/local/yarn/hadoop-2.7.2/sbin
+  ./hadoop-daemon.sh start namenode
+  ./hadoop-daemon.sh start secondarynamenode
+  ./hadoop-daemon.sh start datanode
+  ```
 
 
 
