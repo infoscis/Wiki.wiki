@@ -1,5 +1,3 @@
-작성중
-----
 
 ## 1. JDK Install
 * Hadoop은 JDK가 설치되어 있어야 한다.
