@@ -79,3 +79,137 @@
       </property>
     </configuration>
   ```
+
+* hdfs-site.xml 수정
+  - 하둡 설치경로 (/usr/local/yarn/hadoop-2.7.2)의 etc/hadoop/hdfs-site.xml 파일을 아래와 같이 수정한다.
+  - 전체 경로 `/usr/local/yarn/hadoop-2.7.2/etc/hadoop/hdfs-site.xml`
+  ```xml
+    <?xml version="1.0" encoding="UTF-8"?>
+    <?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+    <!--
+      Licensed under the Apache License, Version 2.0 (the "License");
+      you may not use this file except in compliance with the License.
+      You may obtain a copy of the License at
+
+        http://www.apache.org/licenses/LICENSE-2.0
+
+      Unless required by applicable law or agreed to in writing, software
+      distributed under the License is distributed on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+      See the License for the specific language governing permissions and
+      limitations under the License. See accompanying LICENSE file.
+    -->
+
+    <!-- Put site-specific property overrides in this file. -->
+
+    <configuration>
+      <property>
+        <name>dfs.replication</name>
+        <value>1</value>
+      </property>
+      <property>
+        <name>dfs.namenode.name.dir</name>
+        <value>file:/data/hadoop/hdfs/nn</value>
+      </property>
+      <property>
+        <name>dfs.checkpoint.dir</name>
+        <value>file:/data/hadoop/hdfs/snn</value>
+      </property>
+      <property>
+        <name>dfs.checkpoint.edits.dir</name>
+        <value>file:/data/hadoop/hdfs/snn</value>
+      </property>
+      <property>
+        <name>dfs.datanode.data.dir</name>
+        <value>file:/data/hadoop/hdfs/dn</value>
+      </property>
+    </configuration>            
+  ```
+
+* mapred-site.xml 수정
+  - 하둡 설치경로 (/usr/local/yarn/hadoop-2.7.2)의 etc/hadoop/mapred-site.xml.template 파일을 mapred-site.xml로 복사한다.
+  - `cp mapred-site.xml.template mapred-site.xml`
+  - 전체 경로 `/usr/local/yarn/hadoop-2.7.2/etc/hadoop/mapred-site.xml`
+  ```xml
+    <?xml version="1.0"?>
+    <?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+    <!--
+      Licensed under the Apache License, Version 2.0 (the "License");
+      you may not use this file except in compliance with the License.
+      You may obtain a copy of the License at
+
+        http://www.apache.org/licenses/LICENSE-2.0
+
+      Unless required by applicable law or agreed to in writing, software
+      distributed under the License is distributed on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+      See the License for the specific language governing permissions and
+      limitations under the License. See accompanying LICENSE file.
+    -->
+
+    <!-- Put site-specific property overrides in this file. -->
+
+    <configuration>
+      <property>
+        <name>mapreduce.framework.name</name>
+        <value>yarn</value>
+      </property>
+    </configuration>
+  ```
+
+* yarn-site.xml 수정
+  - 하둡 설치경로 (/usr/local/yarn/hadoop-2.7.2)의 etc/hadoop/yarn-site.xml 파일을 아래와 같이 수정한다.
+  - 전체 경로 `/usr/local/yarn/hadoop-2.7.2/etc/hadoop/yarn-site.xml`
+  ```xml
+    <?xml version="1.0"?>
+    <!--
+      Licensed under the Apache License, Version 2.0 (the "License");
+      you may not use this file except in compliance with the License.
+      You may obtain a copy of the License at
+
+        http://www.apache.org/licenses/LICENSE-2.0
+
+      Unless required by applicable law or agreed to in writing, software
+      distributed under the License is distributed on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+      See the License for the specific language governing permissions and
+      limitations under the License. See accompanying LICENSE file.
+    -->
+    <configuration>
+
+      <!-- Site specific YARN configuration properties -->
+      <property>
+        <name>yarn.nodemanager.aux-serivces</name>
+        <value>mapreduce_shuffle</value>
+      </property>
+      <property>
+        <name>yarn.nodemanager.aux-serivces.mapreduce.shuffle.class</name>
+        <value>org.apache.hadoop.mapred.ShuffleHandler</value>
+      </property>
+    </configuration>
+  ```
+
+* hadoop 실행 환경 수정
+  - etc/hadoop/hadoop-env.sh 파일에서 Java 실행환경을 수정한다.
+  ```shell
+    export HADOOP_HEAPSIZE="500"
+    export HADOOP_NAMENODE_INIT_HEAPSIZE="500"
+  ```
+
+* mapreduce 실행 환경 수정
+  - etc/hadoop/mapred-env.sh 파일에서 Java 실행환경을 수정한다.
+  ```shell
+    export HADOOP_JOB_HISTORYSERVER_HEAPSIZE=256
+  ```
+
+* yarn 실행 환경 수정
+  - etc/hadoop/yarn-env.sh 파일에서 Java 실행환경을 수정한다.
+  ```shell
+    JAVA_HEAP_MAX=-Xmx500m
+  ```
+
+
+
+
+
+
