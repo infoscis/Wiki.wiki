@@ -233,7 +233,7 @@
   ./yarn-daemon.sh start nodemanager
   ```
 
-* Process 확인
+## 3. Process 확인
   ```shell
     /usr/local/java/jps
 
