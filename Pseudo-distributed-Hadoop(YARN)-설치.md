@@ -211,6 +211,7 @@
   ```
 
 * hdfs 포맷 (hdfs 계정)
+  - hdfs-site.xml의 `dfs.namenode.name.dir`속성에 할당한 값의 디렉터리에 있는 모든 것을 포맷하고 새로운 파일 시스템을 구성
   ```shell
     su - hdfs
     cd /usr/local/yarn/hadoop-2.7.2/bin
