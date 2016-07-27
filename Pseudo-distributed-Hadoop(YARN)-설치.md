@@ -225,4 +225,24 @@
   ```
 
 
+* YARN 서비스 시작 (yarn 계정)
+  ```shell
+  su - yarn
+  cd /usr/local/yarn/hadoop-2.7.2/sbin
+  ./yarn-daemon.sh start resourcemanager
+  ./yarn-daemon.sh start nodemanager
+  ```
+
+* Process 확인
+  ```shell
+    /usr/local/java/jps
+
+    1330 NameNode
+    11394 Jps
+    11299 NodeManager
+    1446 SecondaryNameNode
+    10856 ResourceManager
+    10718 DataNode
+  ```
+
 
