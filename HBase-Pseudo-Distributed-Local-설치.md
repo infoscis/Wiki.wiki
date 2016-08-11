@@ -1,2 +1,9 @@
-## Hadoop을 설치 한다.
-* 
+## 작성중
+---
+
+## 1. JDK Install
+* Hadoop은 JDK가 설치되어 있어야 한다.
+* Linux 서버에 JDK 설치는 [Linux서버에 JDK 설치](https://github.com/infoscis/Wiki/wiki/Linux-%EC%84%9C%EB%B2%84%EC%97%90-JDK-%EC%84%A4%EC%B9%98)를 참고 한다.
+
+## 2. Hadoop Install
+* HBase를 설치하기 위해서는 Hadoop 과 HDFS가 로컬시스템 또는 리모트 시스템에 설치가 되어 있어야 한다.
