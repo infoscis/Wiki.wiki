@@ -32,3 +32,8 @@
   ```shell
     ssh [원격지 서버 host]
   ```
+
+#### 8. 참고 자료
+
+* https://kldp.org/node/84757
+* http://blog.iotinfra.net/?p=84
