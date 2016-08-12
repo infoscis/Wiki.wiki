@@ -82,10 +82,10 @@
         <name>hbase.rootdir</name>
         <value>hdfs://localhost:9000/hbase</value>
       </property>
-        <property>
-          <name>hbase.zookeeper.property.dataDir</name>
-          <value>/home/hbase/zookeeper</value>
-        </property>
+      <property>
+        <name>hbase.zookeeper.property.dataDir</name>
+        <value>/home/hbase/zookeeper</value>
+      </property>
     </configuration>
   ```
 
