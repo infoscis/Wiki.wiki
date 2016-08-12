@@ -10,3 +10,4 @@
 * Hadoop Pseudo Distributed 설치는 [여기](https://github.com/infoscis/Wiki/wiki/Pseudo-distributed-Hadoop(YARN)-%EC%84%A4%EC%B9%98)를 참고 한다.
 
 ## 3. HBase 설치
+* HBase 설치 파일을 [아파치 다운로드](http://apache.tt.co.kr/hbase/)사이트에서 원하는 버전을 다운 받는다.
