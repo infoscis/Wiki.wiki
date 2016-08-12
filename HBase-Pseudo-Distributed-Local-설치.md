@@ -1,6 +1,3 @@
-## 작성중
----
-
 ## 1. JDK 설치
 * HBase는 JDK가 설치되어 있어야 한다.
 * Linux 서버에 JDK 설치는 [Linux서버에 JDK 설치](https://github.com/infoscis/Wiki/wiki/Linux-%EC%84%9C%EB%B2%84%EC%97%90-JDK-%EC%84%A4%EC%B9%98)를 참고 한다.
@@ -104,3 +101,6 @@
     15298 HRegionServer
     15496 Jps
   ```
+
+## 5. SSH 관련 문제
+* ssh 관련 문제가 발생할 경우 https://github.com/infoscis/Wiki/wiki/SSH-%EC%9E%90%EB%8F%99-%EB%A1%9C%EA%B7%B8%EC%9D%B8 를 참고한다.
