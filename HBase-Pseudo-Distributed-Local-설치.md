@@ -11,3 +11,7 @@
 
 ## 3. HBase 설치
 * HBase 설치 파일을 [아파치 다운로드](http://apache.tt.co.kr/hbase/)사이트에서 원하는 버전을 다운 받는다.
+* 압축을 해제한다.
+  ```shell
+    tar xzvf hbase-1.2.2-bin.tar.gz
+  ```
