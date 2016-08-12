@@ -97,3 +97,10 @@
   ```
 
 * HBase가 정상적으로 실행이 되는지 확인한다.
+  ```shell
+    jps
+    15136 HQuorumPeer
+    15201 HMaster
+    15298 HRegionServer
+    15496 Jps
+  ```
