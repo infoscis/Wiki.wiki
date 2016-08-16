@@ -86,7 +86,7 @@
     </configuration>
   ```
 
-## 4. HBase 실행
+## 5. HBase 실행
 * HBase를 실행한다.
   ```shell
     cd /usr/local/hbase
@@ -101,7 +101,7 @@
     15298 HRegionServer
     15496 Jps
   ```
-## 5. HBase Test
+## 6. HBase Test
 * HBase 접속
   ```shell
     /usr/local/bin/hbase shell
@@ -170,8 +170,8 @@
     0 row(s) in 0.1370 seconds
   ```
 
-## 6. 참고 사이트
+## 7. 참고 사이트
 http://hbase.apache.org/book.html#quickstart
 
-## 7. SSH 관련 문제
+## 8. SSH 관련 문제
 * ssh 관련 문제가 발생할 경우 https://github.com/infoscis/Wiki/wiki/SSH-%EC%9E%90%EB%8F%99-%EB%A1%9C%EA%B7%B8%EC%9D%B8 를 참고한다.
