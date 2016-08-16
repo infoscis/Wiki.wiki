@@ -101,6 +101,7 @@
     15298 HRegionServer
     15496 Jps
   ```
+
 ## 6. HBase Test
 * HBase 접속
   ```shell
