@@ -101,6 +101,77 @@
     15298 HRegionServer
     15496 Jps
   ```
+## 5. HBase Test
+* HBase 접속
+  ```shell
+    /usr/local/bin/hbase shell
+  ```
 
-## 5. SSH 관련 문제
+* Table 생성
+
+  ```shell
+    hbase(main):001:0> create 'test', 'cf'
+    0 row(s) in 0.4170 seconds
+  ```
+
+* Table 목록 조회
+
+  ```shell
+    hbase(main):002:0> list 'test'
+    TABLE
+    test
+    1 row(s) in 0.0180 seconds
+
+    => ["test"]
+  ```
+
+* Table에 데이터 삽입
+  ```shell
+    hbase(main):003:0> put 'test', 'row1', 'cf:a', 'value1'
+    0 row(s) in 0.0850 seconds
+
+    hbase(main):004:0> put 'test', 'row2', 'cf:b', 'value2'
+    0 row(s) in 0.0110 seconds
+
+    hbase(main):005:0> put 'test', 'row3', 'cf:c', 'value3'
+    0 row(s) in 0.0100 seconds
+  ```
+
+* Table에 있는 데이터 범위 조회
+  ```shell
+    hbase(main):006:0> scan 'test'
+    ROW                                      COLUMN+CELL
+     row1                                    column=cf:a, timestamp=1421762485768, value=value1
+     row2                                    column=cf:b, timestamp=1421762491785, value=value2
+     row3                                    column=cf:c, timestamp=1421762496210, value=value3
+    3 row(s) in 0.0230 seconds
+  ```
+
+* Table에 있는 데이터 단건 조회
+  ```shell
+    hbase(main):007:0> get 'test', 'row1'
+    COLUMN                                   CELL
+     cf:a                                    timestamp=1421762485768, value=value1
+    1 row(s) in 0.0350 seconds
+  ```
+
+* Table 사용가능 불가능 변경
+  ```shell
+    hbase(main):008:0> disable 'test'
+    0 row(s) in 1.1820 seconds
+
+    hbase(main):009:0> enable 'test'
+    0 row(s) in 0.1770 seconds
+  ```
+
+* Table 삭제
+  ```shell
+    hbase(main):011:0> drop 'test'
+    0 row(s) in 0.1370 seconds
+  ```
+
+## 6. 참고 사이트
+http://hbase.apache.org/book.html#quickstart
+
+## 7. SSH 관련 문제
 * ssh 관련 문제가 발생할 경우 https://github.com/infoscis/Wiki/wiki/SSH-%EC%9E%90%EB%8F%99-%EB%A1%9C%EA%B7%B8%EC%9D%B8 를 참고한다.
