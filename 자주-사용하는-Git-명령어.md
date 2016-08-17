@@ -36,6 +36,11 @@ git checkout -b feature/work upstream/feature/work
 git push upstream feature/work
 ```
 
+#### Remote Branch 삭제
+```shell
+  git push origin --delete feature/work
+```
+
 ## Pull
 
 #### Remote Repository에서 가져오기
