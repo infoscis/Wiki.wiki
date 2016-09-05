@@ -67,6 +67,8 @@
 
 ## 6. Zookeeper 테스트
 
+* 아래와 같이 테스트 진행한다.
+
   ```shell
     cd /usr/local/zookeeper/bin
     ./zkCli.sh -server 127.0.0.1:2181
