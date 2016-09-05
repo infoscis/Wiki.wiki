@@ -144,6 +144,27 @@
     [zkshell: 9]
   ```
 
+## 7. Zookeeper 설치 스크립트
+* zoo.cfg 파일은 미리 만들어서 download 폴더에 넣어 둔다.
+
+  ```shell
+    sudo mkdir -p /data/zookeeper
+    sudo chown testuser:testuser/data/zookeeper -R
+    export ZOOKEEPER_VERSION="3.4.8"
+
+    cd /home1/testuser/download
+    tar -xvf "zookeeper-${ZOOKEEPER_VERSION}.tar.gz"
+    sudo cp /home1/testuser/download/zoo.cfg "zookeeper-${ZOOKEEPER_VERSION}/conf"
+    sudo mv "zookeeper-${ZOOKEEPER_VERSION}" /usr/local/
+    
+    cd /usr/local/
+    sudo ln -s "zookeeper-${ZOOKEEPER_VERSION}" zookeeper
+    sudo chown testuser:testuser/usr/local/zookeeper -R
+    sudo chown testuser:testuser"/usr/local/zookeeper-${ZOOKEEPER_VERSION}" -R
+    echo "export ZOOKEEPER_HOME=\"/usr/local/zookeeper\"" | sudo -u testuser tee -a /home1/testuser/.bashrc
+    sudo cat /usr/local/zookeeper/conf/zoo.cfg | grep `hostname` | cut -f 1 -d '=' | cut -f 2 -d '.' | sudo -u testuser tee -a /data/zookeeper/myid
+  ```
+
 ## 참고
 * [아파치 주키퍼](http://zookeeper.apache.org/doc/trunk/zookeeperStarted.html)
 * http://apachehadoop.blogspot.kr/2010/01/zookeeper.html
