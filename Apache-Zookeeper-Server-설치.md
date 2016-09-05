@@ -51,9 +51,95 @@
 
 * `ZOOKEEPER_HOME`을 shell 환경변수에 추가한다.
   ```shell
+    vi ~/.bashrc
     export ZOOKEEPER_HOME=/usr/local/zookeeper
+    source ~/.bashrc
   ```
 
+## 5. Zookeeper 실행
+
+* Zookeeper 설치 폴더에서 Zookeeper를 실행 시킨다.
+  ```shell
+    cd /usr/local/zookeeper/bin
+    ./zkServer.sh start
+  ```
+
+## 6. Zookeeper 테스트
+  ```shell
+    cd /usr/local/zookeeper/bin
+    ./zkCli.sh -server 127.0.0.1:2181
+  ```
+  ```shell
+    Connecting to localhost:2181
+    log4j:WARN No appenders could be found for logger (org.apache.zookeeper.ZooKeeper).
+    log4j:WARN Please initialize the log4j system properly.
+    Welcome to ZooKeeper!
+    JLine support is enabled
+    [zkshell: 0]
+  ```
+
+  ```shell
+    [zkshell: 1] ls /
+    [zookeeper]
+    [zkshell: 2] create /zk_test my_data
+    Created /zk_test
+    [zkshell: 3] ls /
+  ```
+
+  ```shell
+    [zookeeper, zk_test]
+    [zkshell: 4] get /zk_test
+    my_data
+    cZxid = 5
+    ctime = Fri Jun 05 13:57:06 PDT 2009
+    mZxid = 5
+    mtime = Fri Jun 05 13:57:06 PDT 2009
+    pZxid = 5
+    cversion = 0
+    dataVersion = 0
+    aclVersion = 0
+    ephemeralOwner = 0
+    dataLength = 7
+    numChildren = 0
+  ```
+
+  ```shell
+    [zkshell: 5] set /zk_test junk
+    cZxid = 5
+    ctime = Fri Jun 05 13:57:06 PDT 2009
+    mZxid = 6
+    mtime = Fri Jun 05 14:01:52 PDT 2009
+    pZxid = 5
+    cversion = 0
+    dataVersion = 1
+    aclVersion = 0
+    ephemeralOwner = 0
+    dataLength = 4
+    numChildren = 0
+  ```
+
+  ```shell
+    [zkshell: 6] get /zk_test
+    junk
+    cZxid = 5
+    ctime = Fri Jun 05 13:57:06 PDT 2009
+    mZxid = 6
+    mtime = Fri Jun 05 14:01:52 PDT 2009
+    pZxid = 5
+    cversion = 0
+    dataVersion = 1
+    aclVersion = 0
+    ephemeralOwner = 0
+    dataLength = 4
+    numChildren = 0
+  ```
+
+  ```shell
+    [zkshell: 7] delete /zk_test
+    [zkshell: 8] ls /
+    [zookeeper]
+    [zkshell: 9]
+  ```
 
 ## 참고
 * [아파치 주키퍼](http://zookeeper.apache.org/doc/trunk/zookeeperStarted.html)
