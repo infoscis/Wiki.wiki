@@ -11,9 +11,49 @@
 ## 4. Zookeeper 설치
 
 * 다운 받은 파일을 압축 해제 한다.
+
   ```shell
     tar -xvf "zookeeper-3.4.8.tar.gz"
   ```
+
+* 압축이 해제된 폴더를 `/usr/local/zookeeper-3.4.8`로 이동한다.
+
+  ```shell
+     mv "zookeeper-3.4.8" /usr/local/
+     cd /usr/local
+     sudo ln -s "zookeeper-3.4.8" zookeeper
+  ```
+
+* `zoo.cfg` 파일을 생성한다.
+  ```shell
+    cp /usr/local/zookeeper/conf/zoo_sample.cfg /usr/local/zookeeper/conf/zoo.cfg 
+  ```
+
+* data 폴더를 만들고 `zoo.cfg` 파일에 `dataDir`을 수정한다.
+  ```shell
+    mkdir /data/zookeeper
+    vi zoo.cfg
+  ```
+
+* `zoo.cfg`파일에 다른 zookeeper 서버들을 등록한다.
+  * server.[seq]=[ip or host]:[다른 서버 연결 port]:[리더 선출 port]
+  ```shell
+  
+    # Zookeeper Servers
+    server.1=192.168.0.1:2888:3888
+    server.2=192.168.0.2:2888:3888
+    server.3=192.168.0.3:2888:3888
+  ```
+
+* `dataDir`에 서버 자신의 seq를 `myid`라는 파일을 만들어 저장한다.
+
+* 다른 서버들도 위와 같이 설정한다.
+
+* `ZOOKEEPER_HOME`을 shell 환경변수에 추가한다.
+  ```shell
+    export ZOOKEEPER_HOME=/usr/local/zookeeper
+  ```
+
 
 ## 참고
 * [아파치 주키퍼](http://zookeeper.apache.org/doc/trunk/zookeeperStarted.html)
