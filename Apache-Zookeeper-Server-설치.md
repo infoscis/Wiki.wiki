@@ -59,16 +59,19 @@
 ## 5. Zookeeper 실행
 
 * Zookeeper 설치 폴더에서 Zookeeper를 실행 시킨다.
+
   ```shell
     cd /usr/local/zookeeper/bin
     ./zkServer.sh start
   ```
 
 ## 6. Zookeeper 테스트
+
   ```shell
     cd /usr/local/zookeeper/bin
     ./zkCli.sh -server 127.0.0.1:2181
   ```
+
   ```shell
     Connecting to localhost:2181
     log4j:WARN No appenders could be found for logger (org.apache.zookeeper.ZooKeeper).
