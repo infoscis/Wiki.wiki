@@ -394,6 +394,21 @@
       </configuration>
   ```
 
+* slaves 파일 설정
+  ```
+  datanode1.server.com
+  datanode2.server.com
+  datanode3.server.com
+  ```
+
+* includes 파일
+  ```
+  ```
+
+* excludes 파일
+  ```
+  ```
+
 ## 6. 설치 스크립트 예시
 * 아래 스크립트는 필요한 설정파일을 미리 만들어 두고 실행하는 설치 스크립트다.
 * 미리 설정한 파일은 /home/testuser/download/config 폴더에 존재 한다고 가정한다.
