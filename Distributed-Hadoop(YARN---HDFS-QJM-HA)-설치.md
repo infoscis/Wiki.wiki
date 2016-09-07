@@ -24,6 +24,7 @@
 * Zookeeper 서버 설치는 [`"Apache Zookeeper Server 설치"`](https://github.com/infoscis/Wiki/wiki/Apache-Zookeeper-Server-%EC%84%A4%EC%B9%98) 위키를 참고하여 구성한다.
 
 ## 2. Hadoop Install
+* NameNode와 DataNode의 구성은 조금 틀리지만 모든 서버를 아래와 같이 공통으로 구성해서 사용하도록 한다.
 * Apache [다운로드 사이트](http://apache.tt.co.kr/hadoop/common/)에서 원하는 버전의 Hadoop 파일을 다운 받는다.
 * /usr/local/yarn 폴더를 생성한다. (root 권한)
   - 설치 폴더는 원하는 곳에 따로 만들어도 된다.
@@ -41,17 +42,6 @@
     sudo useradd -g hadoop mapred
   ```
 
-* 압축을 해제하고 소유자를 변경 한다.
-  - 아래 내용은 예시임.
-
-  ```shell
-    cd /usr/local/yarn
-    sudo tar zxvf /home1/testuser/hadoop-2.7.2.tar.gz 
-    sudo chown yarn:hadoop hadoop-2.7.2 -R
-    sudo -u yarn mkdir -p hadoop-2.7.2/log
-    sudo chmod g+w hadoop-2.7.2/log
-  ```
-
 * 데이터와 로그 디렉터리 생성 (root 권한 필요)
   - 경로는 원하는곳을 따로 지정해도 된단.
   - 아래 내용은 예시임.
@@ -61,9 +51,33 @@
     sudo mkdir -p /data/hadoop/hdfs/snn
     sudo mkdir -p /data/hadoop/hdfs/dn
     sudo mkdir -p /log/hadoop/yarn
+    sudo mkdir -p /data/hadoop/journal/node/local/data
+
     sudo chown hdfs:hadoop /data/hadoop -R
     sudo chown yarn:hadoop /log/hadoop -R
   ```
+
+* 압축을 해제하고 소유자를 변경 한다.
+  - 압축이 해제된 Hadoop 폴더를 서버 실행 위치로 이동한다.
+  - 아래 내용은 예시임.
+
+  ```shell
+    export HADOOP_VERSION="2.7.2"
+    export HADOOP_HOME="/usr/local/yarn/hadoop"
+
+    tar -xvf "hadoop-${HADOOP_VERSION}.tar.gz"
+    sudo mv "hadoop-${HADOOP_VERSION}" /usr/local/yarn
+
+    cd /usr/local/yarn
+    sudo ln -s "hadoop-${HADOOP_VERSION}/" hadoop
+    sudo mkdir -p "hadoop-${HADOOP_VERSION}/logs"
+    sudo mkdir -p "hadoop-${HADOOP_VERSION}/conf"
+    sudo chmod g+w "hadoop-${HADOOP_VERSION}/logs"
+
+    sudo chown yarn:hadoop /usr/local/yarn -R
+    sudo chown yarn:hadoop "/usr/local/yarn/hadoop-${HADOOP_VERSION}" -R
+  ```
+
 
 ## 참고 사이트
 * https://hadoop.apache.org/docs/r2.7.1/hadoop-project-dist/hadoop-hdfs/HDFSHighAvailabilityWithQJM.html#Automatic_Failover
