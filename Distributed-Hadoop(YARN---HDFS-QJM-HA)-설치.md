@@ -1,5 +1,14 @@
 작성중
 ---
+## 0. 구성 환경
+* namenode1 : namenode1.server.com (192.168.0.1)
+* namenode2 : namenode2.server.com (192.168.0.2)
+* zookeeper1 : zookeeper1.server.com (192.168.0.3)
+* zookeeper2 : zookeeper2.server.com (192.168.0.4)
+* zookeeper3 : zookeeper3.server.com (192.168.0.5)
+* datanode1 : datanode1.server.com (192.168.0.6)
+* datanode2 : datanode2.server.com (192.168.0.7)
+* datanode3 : datanode3.server.com (192.168.0.8)
 
 ## 1. JDK Install
 * Hadoop은 JDK가 설치되어 있어야 한다.
