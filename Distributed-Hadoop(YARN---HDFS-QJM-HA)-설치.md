@@ -9,6 +9,9 @@
 * datanode1 : datanode1.server.com (192.168.0.6)
 * datanode2 : datanode2.server.com (192.168.0.7)
 * datanode3 : datanode3.server.com (192.168.0.8)
+* jurnalnode1 : datanode1.server.com (192.168.0.6)
+* jurnalnode2 : datanode2.server.com (192.168.0.7)
+* jurnalnode3 : datanode3.server.com (192.168.0.8)
 
 ## 1. JDK Install
 * Hadoop은 JDK가 설치되어 있어야 한다.
@@ -19,11 +22,11 @@
 * Distributed Hadoop을 구성하기 위해 각 서버에 SSH Key를 이용한 자동 로그인 설정을 해야 한다.
 * SSH Key를 이용한 자동 로그인 설정은 [`"SSH 자동 로그인"`](https://github.com/infoscis/Wiki/wiki/SSH-%EC%9E%90%EB%8F%99-%EB%A1%9C%EA%B7%B8%EC%9D%B8) 위키를 참고한다.
 
-## 2. Zookeeper Install
+## 3. Zookeeper Install
 * Zookeeper 서버는 홀수로 구성한다.
 * Zookeeper 서버 설치는 [`"Apache Zookeeper Server 설치"`](https://github.com/infoscis/Wiki/wiki/Apache-Zookeeper-Server-%EC%84%A4%EC%B9%98) 위키를 참고하여 구성한다.
 
-## 2. Hadoop Install
+## 4. Hadoop Install
 * NameNode와 DataNode의 구성은 조금 틀리지만 모든 서버를 아래와 같이 공통으로 구성해서 사용하도록 한다.
 * Apache [다운로드 사이트](http://apache.tt.co.kr/hadoop/common/)에서 원하는 버전의 Hadoop 파일을 다운 받는다.
 * /usr/local/yarn 폴더를 생성한다. (root 권한)
@@ -78,7 +81,169 @@
     sudo chown yarn:hadoop "/usr/local/yarn/hadoop-${HADOOP_VERSION}" -R
   ```
 
-## 설치 스크립트 예시
+* 각 계정별로 아래의 환경 변수를 등록 한다.
+
+  ```shell
+    echo "export HADOOP_HOME=\"${HADOOP_HOME}\"" | sudo -u yarn tee -a /home/yarn/.bashrc
+    echo "export HADOOP_LOG_DIR=\"${HADOOP_HOME}/logs\"" | sudo -u yarn tee -a /home/yarn/.bashrc
+    echo "export HADOOP_MAPRED_HOME=\"${HADOOP_HOME}\"" | sudo -u yarn tee -a /home/yarn/.bashrc
+    echo "export HADOOP_COMMON_HOME=\"${HADOOP_HOME}\"" | sudo -u yarn tee -a /home/yarn/.bashrc
+    echo "export HADOOP_HDFS_HOME=\"${HADOOP_HOME}\"" | sudo -u yarn tee -a /home/yarn/.bashrc
+    echo "export HADOOP_YARN_HOME=\"${HADOOP_HOME}\"" | sudo -u yarn tee -a /home/yarn/.bashrc
+  ```
+
+## 5. Hadoop 설정
+
+* core-site.xml 파일 설정
+  - core-site.xml 파일을 아래와 같이 설정한다.
+  ```xml
+
+    <?xml version="1.0" encoding="UTF-8"?>
+    <?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+    <!--
+      Licensed under the Apache License, Version 2.0 (the "License");
+      you may not use this file except in compliance with the License.
+      You may obtain a copy of the License at
+
+        http://www.apache.org/licenses/LICENSE-2.0
+
+      Unless required by applicable law or agreed to in writing, software
+      distributed under the License is distributed on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+      See the License for the specific language governing permissions and
+      limitations under the License. See accompanying LICENSE file.
+    -->
+
+    <!-- Put site-specific property overrides in this file. -->
+      <configuration>
+        <property>
+          <name>fs.defaultFS</name>
+          <value>hdfs://mycluster</value> <!-- hadoop cluster의 이름을 넣어준다. -->
+        </property>
+        <property>
+          <name>dfs.journalnode.edits.dir</name>
+          <value>/data/hadoop/journal/node/local/data</value>
+        </property>
+        <property>
+          <name>hadoop.http.staticuser.user</name>
+          <value>hdfs</value>
+        </property>
+        <property>
+          <name>io.file.buffer.size</name>
+          <value>131072</value>
+        </property>
+        <property>
+            <name>ha.zookeeper.quorum</name>
+            <!-- zookeeper 서버가 설치된 서버 목록 ","를 이용해서 구분한다. -->
+            <value>zookeeper1.server.com:2181,zookeeper2.server.com:2181,zookeeper3.server.com:2181</value>
+        </property>
+      </configuration>
+  ```
+
+* hdfs-site.xml 파일 설정
+
+  ```xml
+    <?xml version="1.0" encoding="UTF-8"?>
+    <?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+    <!--
+      Licensed under the Apache License, Version 2.0 (the "License");
+      you may not use this file except in compliance with the License.
+      You may obtain a copy of the License at
+    
+        http://www.apache.org/licenses/LICENSE-2.0
+    
+      Unless required by applicable law or agreed to in writing, software
+      distributed under the License is distributed on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+      See the License for the specific language governing permissions and
+      limitations under the License. See accompanying LICENSE file.
+    -->
+    
+    <!-- Put site-specific property overrides in this file. -->
+      <configuration>
+        <property>
+          <name>dfs.replication</name>
+          <value>3</value>
+        </property>
+        <property>
+          <name>dfs.namenode.name.dir</name>
+          <value>file:/data/hadoop/hdfs/nn</value>
+        </property>
+        <property>
+          <name>dfs.checkpoint.dir</name>
+          <value>file:/data/hadoop/hdfs/snn</value>
+        </property>
+        <property>
+          <name>dfs.checkpoint.edits.dir</name>
+          <value>file:/data/hadoop/hdfs/snn</value>
+        </property>
+        <property>
+          <name>dfs.datanode.data.dir</name>
+          <value>file:/data/hadoop/hdfs/dn</value>
+        </property>
+        <property>
+          <name>dfs.namenode.handler.count</name>
+          <value>100</value>
+        </property>
+        <property>
+          <name>dfs.hosts.exclude</name>
+          <value>/usr/local/yarn/hadoop/conf/excludes</value>
+        </property>
+        <property>
+          <name>dfs.hosts</name>
+          <value>/usr/local/yarn/hadoop/conf/includes</value>
+        </property>
+        <!-- HA 구성을 위한 정보 -->
+        <property>
+            <name>dfs.ha.automatic-failover.enabled</name>
+            <value>true</value>
+        </property>
+        <property>
+            <name>dfs.nameservices</name>
+            <value>mycluster</value> <!-- nameservice의 Unique ID -->
+        </property>
+        <property>
+          <name>dfs.ha.namenodes.mycluster</name> <!-- dfs.ha.namenodes.[nameservice ID]  -->
+          <value>nn1,nn2</value> <!-- nameservice 안의 각각 NameNode를 위한 Unique ID -->
+        </property>
+        <property>
+          <name>dfs.namenode.rpc-address.mycluster.nn1</name> <!-- dfs.namenode.rpc-address.[nameservice ID].[name node ID] -->
+          <value>namenode1.server.com:8020</value>
+        </property>
+        <property>
+          <name>dfs.namenode.rpc-address.mycluster.nn2</name> <!-- dfs.namenode.rpc-address.[nameservice ID].[name node ID] -->
+          <value>namenode2.server.com:8020</value>
+        </property>
+        <property>
+          <name>dfs.namenode.http-address.mycluster.nn1</name> <!-- dfs.namenode.http-address.[nameservice ID].[name node ID] -->
+          <value>namenode1.server.com:50070</value>
+        </property>
+        <property>
+          <name>dfs.namenode.http-address.mycluster.nn2</name> <!-- dfs.namenode.http-address.[nameservice ID].[name node ID] -->
+          <value>namenode2.server.com:50070</value>
+        </property>
+        <!-- NournalNode 실행 서버. 홀수로 구성. ";"를 구분자로 사용 -->
+        <property>
+          <name>dfs.namenode.shared.edits.dir</name>
+            <!-- qjournal://*host1:port1*;*host2:port2*;*host3:port3*/*journalId* -->
+          <value>qjournal://datanode1.server.com:8485;datanode2.server.com:8485;datanode3.server.com:8485/mycluster</value>
+        </property>
+        <property>
+          <name>dfs.client.failover.proxy.provider.mycluster</name>
+          <value>org.apache.hadoop.hdfs.server.namenode.ha.ConfiguredFailoverProxyProvider</value>
+        </property>
+        <property>
+          <name>dfs.ha.fencing.methods</name>
+          <value>sshfence</value>
+        </property>
+        <property>
+          <name>dfs.ha.fencing.ssh.private-key-files</name>
+          <value>/home/hdfs/.ssh/id_rsa</value>
+        </property>
+      </configuration>
+  ```
+
+## 6. 설치 스크립트 예시
 * 아래 스크립트는 필요한 설정파일을 미리 만들어 두고 실행하는 설치 스크립트다.
 * 미리 설정한 파일은 /home/testuser/download/config 폴더에 존재 한다고 가정한다.
 
