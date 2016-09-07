@@ -1,2 +1,48 @@
 작성중
 ---
+
+## 1. JDK Install
+* Hadoop은 JDK가 설치되어 있어야 한다.
+* Linux 서버에 JDK 설치는 [Linux서버에 JDK 설치](https://github.com/infoscis/Wiki/wiki/Linux-%EC%84%9C%EB%B2%84%EC%97%90-JDK-%EC%84%A4%EC%B9%98)를 참고 한다.
+
+## 2. Hadoop Install
+* Apache [다운로드 사이트](http://apache.tt.co.kr/hadoop/common/)에서 원하는 버전의 Hadoop 파일을 다운 받는다.
+* /usr/local/yarn 폴더를 생성한다. (root 권한)
+  - 설치 폴더는 원하는 곳에 따로 만들어도 된다.
+
+  ```shell
+    sudo mkdir -p /usr/local/yarn
+  ```
+
+* 실행 계정 생성 (root 권한)
+
+  ```shell
+    sudo groupadd hadoop
+    sudo useradd -g hadoop yarn
+    sudo useradd -g hadoop hdfs
+    sudo useradd -g hadoop mapred
+  ```
+
+* 압축을 해제하고 소유자를 변경 한다.
+  - 아래 내용은 예시임.
+
+  ```shell
+    cd /usr/local/yarn
+    sudo tar zxvf /home1/testuser/hadoop-2.7.2.tar.gz 
+    sudo chown yarn:hadoop hadoop-2.7.2 -R
+    sudo -u yarn mkdir -p hadoop-2.7.2/log
+    sudo chmod g+w hadoop-2.7.2/log
+  ```
+
+* 데이터와 로그 디렉터리 생성 (root 권한 필요)
+  - 경로는 원하는곳을 따로 지정해도 된단.
+  - 아래 내용은 예시임.
+
+  ```shell
+    sudo mkdir -p /data/hadoop/hdfs/nn
+    sudo mkdir -p /data/hadoop/hdfs/snn
+    sudo mkdir -p /data/hadoop/hdfs/dn
+    sudo mkdir -p /log/hadoop/yarn
+    sudo chown hdfs:hadoop /data/hadoop -R
+    sudo chown yarn:hadoop /log/hadoop -R
+  ```
