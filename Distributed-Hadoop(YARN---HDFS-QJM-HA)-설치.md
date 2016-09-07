@@ -43,7 +43,7 @@
   ```
 
 * 데이터와 로그 디렉터리 생성 (root 권한 필요)
-  - 경로는 원하는곳을 따로 지정해도 된단.
+  - 경로는 원하는곳을 따로 지정해도 된다.
   - 아래 내용은 예시임.
 
   ```shell
@@ -78,6 +78,70 @@
     sudo chown yarn:hadoop "/usr/local/yarn/hadoop-${HADOOP_VERSION}" -R
   ```
 
+## 설치 스크립트 예시
+* 아래 스크립트는 필요한 설정파일을 미리 만들어 두고 실행하는 설치 스크립트다.
+* 미리 설정한 파일은 /home/testuser/download/config 폴더에 존재 한다고 가정한다.
+
+  ```shell
+    sudo mkdir -p /usr/local/yarn
+    sudo mkdir -p /data/hadoop/hdfs/nn
+    sudo mkdir -p /data/hadoop/hdfs/snn
+    sudo mkdir -p /data/hadoop/hdfs/dn
+    sudo mkdir -p /log/hadoop/yarn
+    sudo mkdir -p /data/hadoop/journal/node/local/data
+    sudo chown hdfs:hadoop /data/hadoop -R
+    sudo chown yarn:hadoop /log/hadoop -R
+
+
+    export HADOOP_VERSION="2.7.2"
+    export HADOOP_HOME="/usr/local/yarn/hadoop"
+
+    #######  hadoop install  ######
+    cd /home/testuser/download
+    tar -xvf "hadoop-${HADOOP_VERSION}.tar.gz"
+    sudo mv "hadoop-${HADOOP_VERSION}" /usr/local/yarn
+    cd /usr/local/yarn
+    sudo ln -s "hadoop-${HADOOP_VERSION}/" hadoop
+    sudo mkdir -p "hadoop-${HADOOP_VERSION}/logs"
+    sudo mkdir -p "hadoop-${HADOOP_VERSION}/conf"
+    sudo chmod g+w "hadoop-${HADOOP_VERSION}/logs"
+    
+    sudo cp /home/testuser/download/config/core-site.xml /usr/local/yarn/hadoop/etc/hadoop/
+    sudo cp /home/testuser/download/config/hdfs-site.xml /usr/local/yarn/hadoop/etc/hadoop/
+    sudo cp /home/testuser/download/config/mapred-site.xml /usr/local/yarn/hadoop/etc/hadoop/
+    sudo cp /home/testuser/download/config/yarn-site.xml /usr/local/yarn/hadoop/etc/hadoop/
+    sudo cp /home/testuser/download/config/includes /usr/local/yarn/hadoop/conf/
+    sudo cp /home/testuser/download/config/excludes /usr/local/yarn/hadoop/conf/
+    sudo cp /home/testuser/download/config/slaves /usr/local/yarn/hadoop/etc/hadoop/
+
+    sudo chown yarn:hadoop /usr/local/yarn -R
+    sudo chown yarn:hadoop "/usr/local/yarn/hadoop-${HADOOP_VERSION}" -R
+
+    # yarn 계정 설정
+    echo "export HADOOP_HOME=\"${HADOOP_HOME}\"" | sudo -u yarn tee -a /home/yarn/.bashrc
+    echo "export HADOOP_LOG_DIR=\"${HADOOP_HOME}/logs\"" | sudo -u yarn tee -a /home/yarn/.bashrc
+    echo "export HADOOP_MAPRED_HOME=\"${HADOOP_HOME}\"" | sudo -u yarn tee -a /home/yarn/.bashrc
+    echo "export HADOOP_COMMON_HOME=\"${HADOOP_HOME}\"" | sudo -u yarn tee -a /home/yarn/.bashrc
+    echo "export HADOOP_HDFS_HOME=\"${HADOOP_HOME}\"" | sudo -u yarn tee -a /home/yarn/.bashrc
+    echo "export HADOOP_YARN_HOME=\"${HADOOP_HOME}\"" | sudo -u yarn tee -a /home/yarn/.bashrc
+    
+    # hdfs 계정 설정
+    echo "export HADOOP_HOME=\"${HADOOP_HOME}\"" | sudo -u hdfs tee -a /home/hdfs/.bashrc
+    echo "export HADOOP_LOG_DIR=\"${HADOOP_HOME}/logs\"" | sudo -u hdfs tee -a /home/hdfs/.bashrc
+    echo "export HADOOP_MAPRED_HOME=\"${HADOOP_HOME}\"" | sudo -u hdfs tee -a /home/hdfs/.bashrc
+    echo "export HADOOP_COMMON_HOME=\"${HADOOP_HOME}\"" | sudo -u hdfs tee -a /home/hdfs/.bashrc
+    echo "export HADOOP_HDFS_HOME=\"${HADOOP_HOME}\"" | sudo -u hdfs tee -a /home/hdfs/.bashrc
+    echo "export HADOOP_YARN_HOME=\"${HADOOP_HOME}\"" | sudo -u hdfs tee -a /home/hdfs/.bashrc
+
+    # mapred 계정 설정
+    echo "export HADOOP_HOME=\"${HADOOP_HOME}\"" | sudo -u mapred tee -a /home/mapred/.bashrc
+    echo "export HADOOP_LOG_DIR=\"${HADOOP_HOME}/logs\"" | sudo -u mapred tee -a /home/mapred/.bashrc
+    echo "export HADOOP_MAPRED_HOME=\"${HADOOP_HOME}\"" | sudo -u mapred tee -a /home/mapred/.bashrc
+    echo "export HADOOP_COMMON_HOME=\"${HADOOP_HOME}\"" | sudo -u mapred tee -a /home/mapred/.bashrc
+    echo "export HADOOP_HDFS_HOME=\"${HADOOP_HOME}\"" | sudo -u mapred tee -a /home/mapred/.bashrc
+    echo "export HADOOP_YARN_HOME=\"${HADOOP_HOME}\"" | sudo -u mapred tee -a /home/mapred/.bashrc
+
+  ```
 
 ## 참고 사이트
 * https://hadoop.apache.org/docs/r2.7.1/hadoop-project-dist/hadoop-hdfs/HDFSHighAvailabilityWithQJM.html#Automatic_Failover
