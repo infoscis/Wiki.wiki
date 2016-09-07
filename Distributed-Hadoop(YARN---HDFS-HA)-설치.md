@@ -46,3 +46,6 @@
     sudo chown hdfs:hadoop /data/hadoop -R
     sudo chown yarn:hadoop /log/hadoop -R
   ```
+
+## 참고 사이트
+* https://hadoop.apache.org/docs/r2.7.1/hadoop-project-dist/hadoop-hdfs/HDFSHighAvailabilityWithQJM.html#Automatic_Failover
