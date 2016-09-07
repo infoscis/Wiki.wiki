@@ -13,6 +13,15 @@
 ## 1. JDK Install
 * Hadoop은 JDK가 설치되어 있어야 한다.
 * Linux 서버에 JDK 설치는 [Linux서버에 JDK 설치](https://github.com/infoscis/Wiki/wiki/Linux-%EC%84%9C%EB%B2%84%EC%97%90-JDK-%EC%84%A4%EC%B9%98)를 참고 한다.
+* 모든 서버에 JDK를 설치 한다.
+
+## 2. SSH Key 적용
+* Distributed Hadoop을 구성하기 위해 각 서버에 SSH Key를 이용한 자동 로그인 설정을 해야 한다.
+* SSH Key를 이용한 자동 로그인 설정은 [여기](https://github.com/infoscis/Wiki/wiki/SSH-%EC%9E%90%EB%8F%99-%EB%A1%9C%EA%B7%B8%EC%9D%B8)를 참고한다.
+
+## 2. Zookeeper Install
+* Zookeeper 서버는 홀수로 구성한다.
+* Zookeeper 서버 설치는 [`"Apache Zookeeper Server 설치"`](https://github.com/infoscis/Wiki/wiki/Apache-Zookeeper-Server-%EC%84%A4%EC%B9%98)를 참고하여 구성한다.
 
 ## 2. Hadoop Install
 * Apache [다운로드 사이트](http://apache.tt.co.kr/hadoop/common/)에서 원하는 버전의 Hadoop 파일을 다운 받는다.
