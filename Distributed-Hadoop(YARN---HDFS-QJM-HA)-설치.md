@@ -1,5 +1,4 @@
-작성중
----
+
 ## 0. 구성 환경
 * namenode1 : namenode1.server.com (192.168.0.1)
 * namenode2 : namenode2.server.com (192.168.0.2)
@@ -474,5 +473,54 @@
 
   ```
 
-## 참고 사이트
+## 7. Hadoop 실행
+
+* zookeeper format (namenode1)
+
+  ```shell
+    /usr/local/yarn/hadoop/bin/hdfs zkfc -formatZK
+  ```
+* journalnode 실행 (datanode1, datanode2, datanode3)
+
+  ```shell
+    /usr/local/yarn/hadoop/sbin/hadoop-daemon.sh start journalnode
+  ```
+
+* hdfs format & 실행 (namenode1)
+
+  ```shell
+    /usr/local/yarn/hadoop/bin/hdfs namenode -format
+    /usr/local/yarn/hadoop/sbin/hadoop-daemon.sh start namenode
+  ```
+
+* standby namenode 실행 (namenode2)
+
+  ```shell
+    /usr/local/yarn/hadoop/bin/hdfs namenode -bootstrapStandby
+    /usr/local/yarn/hadoop/sbin/hadoop-daemon.sh start namenode
+  ```
+
+* ZKFailoverController 실행 (namenode1)
+
+  ```shell
+    /usr/local/yarn/hadoop/sbin/hadoop-daemon.sh start zkfc
+  ```
+
+* DataNode 실행 (namenode1)
+
+  ```shell
+    /usr/local/yarn/hadoop/sbin/start-dfs.sh
+  ```
+
+
+* YARN (ResourceManager,NodeManager) & TimelineServer실행 (namenode1)
+
+  ```shell
+    /usr/local/yarn/hadoop/sbin/yarn-daemon.sh start timelineserver
+    /usr/local/yarn/hadoop/sbin/start-yarn.sh
+  ```
+
+
+
+## 8. 참고 사이트
 * https://hadoop.apache.org/docs/r2.7.1/hadoop-project-dist/hadoop-hdfs/HDFSHighAvailabilityWithQJM.html#Automatic_Failover
