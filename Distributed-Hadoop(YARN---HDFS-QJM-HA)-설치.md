@@ -95,7 +95,6 @@
 ## 5. Hadoop 설정
 
 * core-site.xml 파일 설정
-  - core-site.xml 파일을 아래와 같이 설정한다.
   ```xml
 
     <?xml version="1.0" encoding="UTF-8"?>
@@ -239,6 +238,158 @@
         <property>
           <name>dfs.ha.fencing.ssh.private-key-files</name>
           <value>/home/hdfs/.ssh/id_rsa</value>
+        </property>
+      </configuration>
+  ```
+
+* mapred-site.xml 설정
+
+  ```xml
+    <?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+      <!--
+        Licensed under the Apache License, Version 2.0 (the "License");
+        you may not use this file except in compliance with the License.
+        You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+        Unless required by applicable law or agreed to in writing, software
+        distributed under the License is distributed on an "AS IS" BASIS,
+        WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+        See the License for the specific language governing permissions and
+        limitations under the License. See accompanying LICENSE file.
+      -->
+
+      <!-- Put site-specific property overrides in this file. -->
+
+      <configuration>
+        <property>
+          <name>mapreduce.framework.name</name>
+          <value>yarn</value>
+        </property>
+        <property>
+          <name>mapreduce.jobtracker.hosts.exclude.filename</name>
+          <value>/usr/local/yarn/hadoop/conf/exclude</value>
+        </property>
+        <property>
+          <name>mapreduce.jobtracker.hosts.filename</name>
+          <value>/usr/local/yarn/hadoop/conf/include</value>
+        </property>
+        <property>
+          <name>mapreduce.jobhistory.address</name>
+          <value>namenode1.server.com:10020</value>
+        </property>
+        <property>
+          <name>mapreduce.jobhistory.webapp.address</name>
+          <value>namenode1.server.com:19888</value>
+        </property>
+        <property>
+          <name>yarn.app.mapreduce.am.staging-dir</name>
+          <value>/mapred</value>
+        </property>
+      </configuration>
+  ```
+
+* yarn-site.xml 설정
+
+  ```xml
+    <?xml version="1.0"?>
+      <!--
+        Licensed under the Apache License, Version 2.0 (the "License");
+        you may not use this file except in compliance with the License.
+        You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+        Unless required by applicable law or agreed to in writing, software
+        distributed under the License is distributed on an "AS IS" BASIS,
+        WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+        See the License for the specific language governing permissions and
+        limitations under the License. See accompanying LICENSE file.
+      -->
+      <configuration>
+        <!-- Site specific YARN configuration properties -->
+        <property>
+          <name>yarn.nodemanager.aux-services</name>
+          <value>mapreduce_shuffle</value>
+        </property>
+        <property>
+          <name>yarn.nodemanager.aux-serivces.mapreduce.shuffle.class</name>
+          <value>org.apache.hadoop.mapred.ShuffleHandler</value>
+        </property>
+        <property>
+          <name>yarn.acl.enable</name>
+          <value>true</value>
+        </property>
+        <property>
+          <name>yarn.log-aggregation-enable</name>
+          <value>true</value>
+        </property>
+        <property>
+          <name>yarn.resourcemanager.host</name>
+          <value>namenode1.server.com</value>
+        </property>
+        <property>
+          <name>yarn.resourcemanager.scheduler.address</name>
+          <value>namenode1.server.com:8030</value>
+        </property>
+        <property>
+          <name>yarn.resourcemanager.resource-tracker.address</name>
+          <value>namenode1.server.com:8031</value>
+        </property>
+        <property>
+          <name>yarn.resourcemanager.address</name>
+          <value>namenode1.server.com:8032</value>
+        </property>
+        <property>
+          <name>yarn.resourcemanager.admin.address</name>
+          <value>namenode1.server.com:8033</value>
+        </property>
+        <property>
+          <name>yarn.resourcemanager.webapp.address</name>
+          <value>namenode1.server.com:8088</value>
+        </property>
+        <property>
+          <name>yarn.resourcemanager.scheduler.class</name>
+          <value>org.apache.hadoop.yarn.server.resourcemanager.scheduler.capacity.CapacityScheduler</value>
+        </property>
+        <!-- timeline server config -->
+        <property>
+          <name>yarn.timeline-service.enabled</name>
+          <value>true</value>
+        </property>
+        <property>
+          <name>yarn.resourcemanager.system-metrics-publisher.enabled</name>
+          <value>true</value>
+        </property>
+        <property>
+          <name>yarn.timeline-service.generic-application-history.enabled</name>
+          <value>true</value>
+        </property>
+        <property>
+          <description>The hostname of the imeline server web application.</description>
+          <name>yarn.timeline-service.hostname</name>
+          <value>namenode1.server.com</value>
+        </property>
+        <property>
+          <description>This is default address for the timeline server to start the RPC server.</description>
+          <name>yarn.timeline-service.address</name>
+          <value>namenode1.server.com:10200</value>
+        </property>
+        <property>
+          <description>The http address of the timeline server web application.</description>
+          <name>yarn.timeline-service.webapp.address</name>
+          <value>namenode1.server.com:8188</value>
+        </property>
+        <property>
+          <description>The https adddress of the timeline server web application.</description>
+          <name>yarn.timeline-service.webapp.https.address</name>
+          <value>namenode1.server.com:8190</value>
+        </property>
+        <property>
+          <description>Handler thread count to serve the client RPC requests.</description>
+          <name>yarn.timeline-service.handler-thread-count</name>
+          <value>10</value>
         </property>
       </configuration>
   ```
