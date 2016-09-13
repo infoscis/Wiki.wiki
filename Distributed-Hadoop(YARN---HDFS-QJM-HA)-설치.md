@@ -266,6 +266,10 @@
           <name>mapreduce.framework.name</name>
           <value>yarn</value>
         </property>
+        <property>    
+          <name>mapred.child.java.opts</name>
+          <value>-Xmx200m -Dfile.encoding=utf-8</value>
+        </property>
         <property>
           <name>mapreduce.jobtracker.hosts.exclude.filename</name>
           <value>/usr/local/yarn/hadoop/conf/exclude</value>
