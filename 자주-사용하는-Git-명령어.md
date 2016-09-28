@@ -84,3 +84,23 @@ git remote show [remote repository]
 ex)
 git remote show origin
 ```
+
+## Tag
+
+#### tag 목록 조회
+
+```shell
+git tag
+```
+
+#### tag 추가
+
+```shell
+git tag 1.12.0
+```
+
+### tag를 원격 Repository로 전송
+
+```shell
+git push origin 1.12.0
+```
