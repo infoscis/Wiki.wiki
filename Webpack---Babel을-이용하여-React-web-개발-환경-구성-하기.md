@@ -28,16 +28,16 @@
 * webpack에 대한 설명은 [여기](http://webframeworks.kr/tutorials/react/react-development-and-distribution/)에 잘 설명되어 있으니 참고합니다.
 
 
-# 개발 환경 구성
+# 개발 환경 구성 하기
 
-### 프로젝트 폴더를 생성합니다.
+### 프로젝트 폴더를 생성.
 
   ```shell
   mkdir myWebApp
   cd myWebApp
   ```
 
-### 프로젝트 구성
+### 프로젝트 초기화.
 
   ```shell
   npm init
@@ -103,6 +103,7 @@
   ```
 
 `babe`에 대한 자세한 설명은 [여기](https://nodejs.github.io/nodejs-ko/articles/2015/05/11/story-about-js-and-babel/)를 참고하세요.
+
 
 # 참고 사이트
 * http://ahribori.tistory.com/19
