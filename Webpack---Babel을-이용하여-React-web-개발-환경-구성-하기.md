@@ -88,7 +88,7 @@
 
   ```
 
-### react 설치
+### [react](https://facebook.github.io/react/) 설치
 
   ```shell
   npm install --save-dev react react-dom
