@@ -1,9 +1,5 @@
-# 아직 작성중
-
-***
-
 # 목적
-* 이 문서는 [react](https://facebook.github.io/react/)를 이용하여 개발환경 구성하는 방법을 설명합니다.
+* 이 문서는 [react](https://facebook.github.io/react/), [webpack](https://webpack.github.io/), [babel](https://babeljs.io/)를 이용하여 Web App 개발환경 구성하는 방법을 설명합니다.
 * 여기에서 설명하는 내용은 개발환경을 구성하기위해 검색한 내용을 정리한 내용입니다.
 * 자세한 설명은 아래 참고 사이트의 문서를 읽어보세요.
 
