@@ -11,15 +11,15 @@
 * 김종철(infoscis@naver.com)
 
 # 선행 작업
-## Node js 설치
-* [node](https://nodejs.org/en/)에서 최신 Node js를 다운 받아 설치 합니다.
+### Node js 설치
+* [nodejs.org](https://nodejs.org/en/)에서 최신 Node js를 다운 받아 설치 합니다.
 
-## `git` 설치 (필요한 경우)
+### git 설치 (필요한 경우)
 * [git-scm](https://git-scm.com/downloads)에서 최신 `git`을 다운 받아 설치 합니다.
 * `git` 사용법은 인터넷에 많이 설명되어 있으니 검색엔진에서 찾아 보도록 합니다.
 * 자주 사용하는 `git` 명려어는 [여기](https://github.com/infoscis/Wiki/wiki/%EC%9E%90%EC%A3%BC-%EC%82%AC%EC%9A%A9%ED%95%98%EB%8A%94-Git-%EB%AA%85%EB%A0%B9%EC%96%B4)를 참고 하세요.
 
-## [webpack](https://webpack.github.io/) 설치
+### [webpack](https://webpack.github.io/) 설치
 
   ```shell
   npm install -g webpack webpack-dev-server
@@ -104,7 +104,7 @@
   npm install --save-dev react react-dom
   ```
 
-`webpack`을 이용하면 작성한 모든 `Javascript` 파일이 `bundel.js`로 묶이기 때문에 --save-dev 옵션을 이용하여 개발용으로 설치하면 됩니다.
+나중에 설치할 `webpack`을 이용하면 작성한 모든 `Javascript` 파일이 `bundel.js`로 묶이기 때문에 --save-dev 옵션을 이용하여 개발용으로 설치하면 됩니다.
 
 
 ### [babel](https://babeljs.io/)
@@ -116,19 +116,25 @@
 #### 설정
 
 프로젝트 폴더에 `.babelrc`파일을 생성하고 아래와 같이 `presets` 값을 넣어줍니다.
+
+**.babelrc**
 ```javascript
 {
-  "presets": ["env"]
+  "presets": ["env", "react", "es2015"]
 }
 ```
 
-### [webpack](https://webpack.github.io/) 설치
+`babel`에 대한 자세한 설명은 [여기](https://nodejs.github.io/nodejs-ko/articles/2015/05/11/story-about-js-and-babel/)를 참고하세요.
+
+### [webpack](https://webpack.github.io/)
+
+#### 설치
   ```shell
   npm install --save-dev react-hot-loader webpack webpack-dev-server
   ```
 
-### [webpack](http://webpack.github.io/) 설정
-프로젝트 폴더에 `webpack` 설정파일 `webpack.config.js` 을 생성합니다.
+#### 설정
+프로젝트 폴더에 `webpack` 설정파일 `webpack.config.js` 을 생성하고 아래의 내용을 입력 합니다.
 
 **webpack.config.js**
 
@@ -164,14 +170,13 @@ module.exports = {
 ```
 
 
-`babel`에 대한 자세한 설명은 [여기](https://nodejs.github.io/nodejs-ko/articles/2015/05/11/story-about-js-and-babel/)를 참고하세요.
-
-
-### react app 만들기
+### simple react app 만들기
 
 * 프로젝트 폴더에 **public**, **src**폴더를 생성합니다.
 * **webpack.config.js**에서 개발 서버가 바라볼 기본 폴더가 public입니다.
 * **public** 폴더에 **index.html**파일을 아래와 같이 생성합니다.
+
+**public/index.html**
 ```html
 <!DOCTYPE html>
 <html>
@@ -188,6 +193,9 @@ module.exports = {
 
 * **src** 폴더에 **components**폴더를 생성합니다.
 * **src/components**에 `Contents.react.js`파일을 생성하고 아래의 내용을 입력합니다.
+
+**src/components/Contents.react.js**
+
 ```javascript
 import React from 'react';
 class Contents extends React.Component {
@@ -240,6 +248,7 @@ webpack: Compiled successfully.
 
 ### 결과 확인
 사용하는 브라우저를 이용하여 `http://localhost:4000`에 접속하면 결과를 확인할 수 있습니다.
+
 
 # 참고 사이트
 * http://ahribori.tistory.com/19
