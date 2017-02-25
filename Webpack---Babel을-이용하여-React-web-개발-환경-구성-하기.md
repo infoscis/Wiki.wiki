@@ -102,12 +102,24 @@
 
 나중에 설치할 `webpack`을 이용하면 작성한 모든 `Javascript` 파일이 `bundel.js`로 묶이기 때문에 --save-dev 옵션을 이용하여 개발용으로 설치하면 됩니다.
 
+### [Bootstrap](http://getbootstrap.com/)
+
+### 설치
+
+  ```shell
+  npm install --save bootstrap react-bootstrap
+  ```
+
+### SCSS
+  ```shell
+  npm install --save-dev sass-loader css-loader style-loader node-sass
+  ```
 
 ### [babel](https://babeljs.io/)
 
 #### 설치
   ```shell
-  npm install --save-dev babel-core babel-loader babel-cli babel-preset-react babel-preset-es2015 babel-polyfill babel-preset-env
+  npm install --save-dev babel-core babel-loader babel-cli babel-preset-react babel-preset-es2015 babel-preset-stage-0 babel-polyfill babel-preset-env file-loader url-loader
   ```
 #### 설정
 
@@ -116,7 +128,7 @@
 **.babelrc**
 ```javascript
 {
-  "presets": ["env", "react", "es2015"]
+  "presets": ["env", "react", "es2015", "stage-0"]
 }
 ```
 
@@ -126,7 +138,7 @@
 
 #### 설치
   ```shell
-  npm install --save-dev react-hot-loader webpack webpack-dev-server
+  npm install --save-dev react-hot-loader webpack webpack-dev-server webpack-dev-middleware webpack-hot-middleware
   ```
 
 #### 설정
@@ -136,8 +148,12 @@
 
 ```javascript
 var webpack = require('webpack'); 
+var path = require('path');
 module.exports = { 
-  entry: './src/index.js', 
+  entry: [
+    'webpack-hot-middleware/client',
+    './src/index.js'
+  ],
   output: { 
     path: __dirname + '/public/', 
     filename: 'bundle.js' 
@@ -145,21 +161,33 @@ module.exports = {
   devServer: { 
     hot: true,
     inline: true,
-    host: 'localhost',
     port: 4000,
     contentBase: __dirname + '/public/',
   }, 
   module: { 
-    loaders: [ 
-      { 
-        test: /\.js$/, 
-        loaders: [
-          'react-hot-loader', 
-          'babel-loader'
-        ], 
-        exclude: /node_modules/ 
-      } 
-    ] 
+      loaders: [
+        {
+          test: /\.js$/,
+          loaders: ['react-hot-loader', 'babel-loader'],
+          include: path.join(__dirname, 'src')
+        },
+        {
+          test: /\.less$/,
+          loader: 'style-loader!css-loader!less-loader'  // use ! to chain loaders
+        },
+        {
+          test: /\.css$/, 
+          loader: 'style-loader!css-loader'
+        },
+        {
+          test: /\.scss$/, 
+          loader: 'style-loader!css-loader!sass-loader'
+        },
+        {
+          test: /\.(png|jpg)$/, 
+          loader: 'url-loader?limit=8192' // inline base64 URLs for <=8k images, direct URLs for the rest
+        } 
+      ]
   }, 
   plugins: [ new webpack.HotModuleReplacementPlugin() ] 
 }
