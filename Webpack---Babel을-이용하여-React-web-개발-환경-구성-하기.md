@@ -119,7 +119,7 @@
 
 #### 설치
   ```shell
-  npm install --save-dev babel-core babel-loader babel-cli babel-preset-react babel-preset-es2015 babel-preset-stage-0 babel-polyfill babel-preset-env file-loader url-loader
+  npm install --save-dev babel-core babel-loader babel-cli babel-preset-react babel-preset-es2015 babel-preset-stage-0 babel-polyfill babel-preset-env file-loader url-loader babel-preset-react-hmre
   ```
 #### 설정
 
@@ -128,7 +128,12 @@
 **.babelrc**
 ```javascript
 {
-  "presets": ["env", "react", "es2015", "stage-0"]
+  "presets": ["env", "react", "es2015", "stage-0"],
+  "env": {
+    "development": {
+      "presets": ["react-hmre"]
+    }
+  }
 }
 ```
 
